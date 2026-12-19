@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindCare</title>
+  <meta
+    name="description"
+    content="MindCare — A safe space to talk, share and feel heard."`
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       FULL-SCREEN WELCOME PAGE (SHOWN FIRST)
+       ===================================================================== -->
+  <section id="welcome-screen" class="welcome-screen" aria-label="Welcome to MindCare">
+    <div class="welcome-orb orb-1" aria-hidden="true"></div>
+    <div class="welcome-orb orb-2" aria-hidden="true"></div>
+
+    <div class="welcome-card">
+      <div class="welcome-brand">
+        <span class="welcome-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mcGradWelcome" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#3B82F6" />
+                <stop offset="100%" stop-color="#2BB68B" />
+              </linearGradient>
+            </defs>
+            <path
+              d="M20 4C11.163 4 4 10.507 4 18.533c0 3.743 1.56 7.152 4.133 9.72L6.8 34.8a1 1 0 0 0 1.41 1.1l6.18-2.92A17.2 17.2 0 0 0 20 33.067c8.837 0 16-6.507 16-14.534C36 10.507 28.837 4 20 4Z"
+              fill="url(#mcGradWelcome)"
+            />
+            <path
+              d="M20 26.2s-6.3-4.1-6.3-8.3c0-2.08 1.62-3.7 3.65-3.7 1.14 0 2.18.55 2.65 1.42.47-.87 1.51-1.42 2.65-1.42 2.03 0 3.65 1.62 3.65 3.7 0 4.2-6.3 8.3-6.3 8.3Z"
+              fill="#FFFFFF"
+            />
+          </svg>
+        </span>
+        <span class="welcome-title">MindCare</span>
+      </div>
+
+      <h1>Your Mind Matters.</h1>
+      <p class="welcome-subtitle">A safe space to talk, share and feel heard.</p>
+
+      <button type="button" id="start-btn" class="start-btn">START</button>
+
+      <p class="welcome-disclaimer">
+        MindCare is an AI wellbeing support tool, not a replacement for professional mental healthcare.
+      </p>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CHATBOT APPLICATION SHELL (OPENED ONLY AFTER CLICKING START)
+       ===================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Saved Chat History Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Chat history">
+      <div class="sidebar-brand">
+        <div class="brand-wrap">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mcGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#2BB68B" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M20 4C11.163 4 4 10.507 4 18.533c0 3.743 1.56 7.152 4.133 9.72L6.8 34.8a1 1 0 0 0 1.41 1.1l6.18-2.92A17.2 17.2 0 0 0 20 33.067c8.837 0 16-6.507 16-14.534C36 10.507 28.837 4 20 4Z"
+                fill="url(#mcGrad)"
+              />
+              <path
+                d="M20 26.2s-6.3-4.1-6.3-8.3c0-2.08 1.62-3.7 3.65-3.7 1.14 0 2.18.55 2.65 1.42.47-.87 1.51-1.42 2.65-1.42 2.03 0 3.65 1.62 3.65 3.7 0 4.2-6.3 8.3-6.3 8.3Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">MindCare</span>
+        </div>
+
+        <button type="button" id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close history">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="history-section">
+        <div class="history-label">Conversations</div>
+        <div id="history-list" class="history-list" role="list"></div>
+      </div>
+
+      <div class="sidebar-note">
+        MindCare is an AI wellbeing support tool, not a replacement for professional mental healthcare.
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <!-- Header: ONLY MindCare logo/name and ONE button: New Chat -->
+      <header class="chat-header">
+        <div class="header-brand">
+          <span class="header-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="mcGradTop" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#3B82F6" />
+                  <stop offset="100%" stop-color="#2BB68B" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M20 4C11.163 4 4 10.507 4 18.533c0 3.743 1.56 7.152 4.133 9.72L6.8 34.8a1 1 0 0 0 1.41 1.1l6.18-2.92A17.2 17.2 0 0 0 20 33.067c8.837 0 16-6.507 16-14.534C36 10.507 28.837 4 20 4Z"
+                fill="url(#mcGradTop)"
+              />
+              <path
+                d="M20 26.2s-6.3-4.1-6.3-8.3c0-2.08 1.62-3.7 3.65-3.7 1.14 0 2.18.55 2.65 1.42.47-.87 1.51-1.42 2.65-1.42 2.03 0 3.65 1.62 3.65 3.7 0 4.2-6.3 8.3-6.3 8.3Z"
+                fill="#FFFFFF"
+              />
+            </svg>
+          </span>
+          <h1>MindCare</h1>
+        </div>
+
+        <button type="button" id="new-chat-btn" class="new-chat-btn">New Chat</button>
+      </header>
+
+      <!-- Mobile-only history drawer trigger below header -->
+      <div class="mobile-history-bar mobile-only">
+        <button type="button" id="open-sidebar-btn" class="mobile-history-trigger">
+          Saved Conversations
+        </button>
+      </div>
+
+      <div id="chat-messages" class="chat-messages" aria-live="polite"></div>
+
+      <form id="chat-form" class="chat-composer" novalidate>
+        <div class="composer-box">
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Share what's on your mind..."
+            aria-label="Message MindCare"
+            maxlength="3000"
+          ></textarea>
+          <button type="submit" id="send-btn" class="send-btn" aria-label="Send message">
+            <span>Send</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13" />
+              <polygon points="22 2 15 22 11 13 2 9 22 2" />
+            </svg>
+          </button>
+        </div>
+        <p id="chat-error" class="chat-error hidden" role="alert"></p>
+      </form>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
